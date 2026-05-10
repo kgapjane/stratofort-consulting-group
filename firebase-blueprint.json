@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Luxury skincare product",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "ingredients": { "type": "array", "items": { "type": "string" } },
+        "skinType": { "type": "string" },
+        "stock": { "type": "integer" }
+      },
+      "required": ["name", "price", "imageUrl"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": { "type": "string" },
+              "quantity": { "type": "integer" },
+              "price": { "type": "number" }
+            }
+          }
+        },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "shipped", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status", "createdAt"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "AI-powered skin consultation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "answers": {
+          "type": "object",
+          "properties": {
+            "skinType": { "type": "string" },
+            "concerns": { "type": "array", "items": { "type": "string" } },
+            "sensitivity": { "type": "string" }
+          }
+        },
+        "recommendation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "answers", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Basic user profiles"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Available skincare products"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Orders created by users"
+    },
+    "consultations/{consultationId}": {
+      "schema": "Consultation",
+      "description": "Skin consultation history"
+    }
+  }
+}
